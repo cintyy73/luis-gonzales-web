@@ -16,16 +16,15 @@ export const Logo = ({ size = 'md', showText = true }: Props) => {
         <Box
           position="relative"
           boxSize={dim}
-          borderRadius="xl"
+          borderRadius="full"
           overflow="hidden"
-          bg="black"
           boxShadow="glowSoft"
         >
           <Image
             src="/logo.png"
             alt="Luis Gonzalez - servicio técnico"
             boxSize="100%"
-            objectFit="cover"
+            objectFit="contain"
             display="block"
             loading="eager"
           />

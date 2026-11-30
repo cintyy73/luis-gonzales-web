@@ -11,7 +11,8 @@ import {
 } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
 import { FaWhatsapp } from 'react-icons/fa'
-import { TbPhone, TbArrowRight } from 'react-icons/tb'
+import { TbPhone, TbArrowRight, TbFlame } from 'react-icons/tb'
+import { PROMOS } from '@/data/promos'
 import { Container } from '@/components/Container'
 import { TrustBadge } from '@/components/TrustBadge'
 import { fadeIn, fadeInUp, scaleIn, staggerContainer } from '@/animations/variants'
@@ -25,6 +26,7 @@ const MotionHeading = motion.create(Heading)
 const MotionText = motion.create(Text)
 
 const HERO_WA = 'Hola Luis, vi tu página y quiero pedir un presupuesto.'
+const HERO_PROMO = PROMOS[0]
 
 export const Hero = () => {
   return (
@@ -79,20 +81,32 @@ export const Hero = () => {
           >
             <MotionBox variants={fadeInUp}>
               <HStack
+                as="a"
+                // @ts-expect-error chakra anchor
+                href="#promos"
                 display="inline-flex"
                 gap={2}
-                px={3}
+                pl={1.5}
+                pr={3}
                 py={1.5}
                 borderRadius="full"
-                bg="accent.warm.bg"
+                bg="rgba(255,201,43,0.10)"
                 borderWidth="1px"
-                borderColor="border.warm"
+                borderColor="rgba(255,201,43,0.45)"
                 backdropFilter="blur(10px)"
+                transition="all 0.2s ease"
+                _hover={{ bg: 'rgba(255,201,43,0.18)', transform: 'translateY(-1px)' }}
               >
-                <Box boxSize={2} borderRadius="full" bg="whatsapp.400" boxShadow="0 0 8px rgba(52,211,153,0.45)" />
-                <Text fontSize="xs" fontWeight="700" letterSpacing="0.12em" textTransform="uppercase" color="accent.warm.soft">
-                  Disponible hoy · CABA y GBA
+                <HStack gap={1} px={2} py={0.5} borderRadius="full" bg="#FFC92B" color="#111">
+                  <TbFlame size={12} />
+                  <Text fontSize="2xs" fontWeight="800" letterSpacing="0.1em" textTransform="uppercase">
+                    Promo
+                  </Text>
+                </HStack>
+                <Text fontSize="xs" fontWeight="700" color="#FFE08A">
+                  Instalación de split a {HERO_PROMO.price}
                 </Text>
+                <TbArrowRight size={14} color="#FFE08A" />
               </HStack>
             </MotionBox>
 
