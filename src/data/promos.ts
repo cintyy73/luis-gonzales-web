@@ -14,6 +14,12 @@ export interface Promo {
   includes: string[]
   /** Letra chica: condiciones de la promo */
   conditions: string
+  /** Imagen principal del banner (en /public) */
+  image: string
+  imageAlt: string
+  /** Imagen secundaria opcional, se muestra chica sobre la principal */
+  detailImage?: string
+  detailImageAlt?: string
   /** Mensaje precargado de WhatsApp: le permite a Luis saber que el cliente vino de la web */
   whatsappMessage: string
 }
@@ -24,8 +30,10 @@ export const PROMOS: Promo[] = [
     id: 'instalacion-split',
     tag: 'Aire acondicionado',
     title: 'Instalación de aire split',
-    subtitle: 'Equipos de hasta 3.000 frigorías',
+    subtitle: 'Dejá tu aire listo antes del calor',
     icon: TbAirConditioning,
+    image: '/images/promos/split.webp',
+    imageAlt: 'Equipo de aire acondicionado split',
     pricePrefix: 'A',
     price: '$320.000',
     includes: [
@@ -41,8 +49,12 @@ export const PROMOS: Promo[] = [
     id: 'rodamientos-drean',
     tag: 'Lavarropas',
     title: 'Cambio de rodamientos',
-    subtitle: 'Lavarropas automático Drean de carga frontal',
+    subtitle: '¿Tu lavarropas hace ruido al centrifugar?',
     icon: TbWashMachine,
+    image: '/images/promos/lavarropas.webp',
+    imageAlt: 'Lavarropas automático Drean de carga frontal',
+    detailImage: '/images/promos/rodamientos.webp',
+    detailImageAlt: 'Cruceta y rodamientos de lavarropas',
     pricePrefix: 'A solo',
     price: '$250.000',
     includes: [
