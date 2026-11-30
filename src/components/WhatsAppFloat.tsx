@@ -32,6 +32,7 @@ export const WhatsAppFloat = () => {
           as="a"
           // @ts-expect-error chakra anchor
           href={buildWhatsAppUrl(DEFAULT_MESSAGE)}
+          data-track-location="boton_flotante"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Contactar por WhatsApp"

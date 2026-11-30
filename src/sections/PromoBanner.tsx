@@ -134,6 +134,7 @@ const Slide = ({ promo }: { promo: Promo }) => (
           as="a"
           // @ts-expect-error chakra anchor
           href={buildWhatsAppUrl(promo.whatsappMessage)}
+          data-promo={promo.id}
           target="_blank"
           rel="noopener noreferrer"
           size="lg"
