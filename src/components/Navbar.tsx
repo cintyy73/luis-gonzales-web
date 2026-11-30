@@ -17,6 +17,7 @@ import { WhatsAppButton } from './WhatsAppButton'
 import { useScrollPosition } from '@/hooks/useScrollPosition'
 
 const NAV_LINKS = [
+  { href: '#promos', label: 'Promos' },
   { href: '#servicios', label: 'Servicios' },
   { href: '#por-que-elegirnos', label: 'Por que elegirnos' },
   { href: '#galeria', label: 'Galeria' },

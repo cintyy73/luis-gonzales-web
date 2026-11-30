@@ -32,7 +32,7 @@ export const Hero = () => {
       as="section"
       id="hero"
       position="relative"
-      pt={{ base: 28, md: 36 }}
+      pt={{ base: 12, md: 16 }}
       pb={{ base: 16, md: 24 }}
       overflow="hidden"
       bg="gradients.hero"

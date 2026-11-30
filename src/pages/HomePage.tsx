@@ -1,4 +1,5 @@
 import { Hero } from '@/sections/Hero'
+import { PromoBanner } from '@/sections/PromoBanner'
 import { Services } from '@/sections/Services'
 import { WhyUs } from '@/sections/WhyUs'
 import { Brands } from '@/sections/Brands'
@@ -12,6 +13,7 @@ import { FinalCta } from '@/sections/FinalCta'
 export default function HomePage() {
   return (
     <>
+      <PromoBanner />
       <Hero />
       <Services />
       <WhyUs />
