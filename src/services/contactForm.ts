@@ -1,5 +1,6 @@
 import type { ContactFormValues } from '@/types'
 import { CONTACT } from '@/data/contact'
+import { trackEvent } from '@/utils/analytics'
 
 const buildBody = (values: ContactFormValues): string =>
   [
@@ -19,6 +20,7 @@ const buildBody = (values: ContactFormValues): string =>
  * pre-llenado dirigido a CONTACT.email.
  */
 export const sendContactByEmail = (values: ContactFormValues): void => {
+  trackEvent('contacto_formulario', { servicio: values.service })
   const subject = `Consulta web · ${values.service}`
   const body = buildBody(values)
   const url = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
